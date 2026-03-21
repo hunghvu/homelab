@@ -1,0 +1,263 @@
+
+config defaults
+	option input 'ACCEPT'
+	option output 'ACCEPT'
+	option forward 'REJECT'
+	option synflood_protect '1'
+
+config zone
+	option name 'wan'
+	option input 'REJECT'
+	option output 'ACCEPT'
+	option forward 'REJECT'
+	option masq '1'
+	option mtu_fix '1'
+	list network 'wan'
+	list network 'wan6'
+
+config zone
+	option name 'iot'
+	option output 'ACCEPT'
+	option input 'ACCEPT'
+	option forward 'ACCEPT'
+	list network 'iot'
+
+config zone
+	option name 'mngt'
+	option input 'ACCEPT'
+	option output 'ACCEPT'
+	option forward 'ACCEPT'
+	list network 'infrastructure'
+	list network 'lab_mngt'
+	list network 'private'
+
+config zone
+	option name 'services'
+	option input 'ACCEPT'
+	option output 'ACCEPT'
+	option forward 'ACCEPT'
+	list network 'lab_prod'
+
+config forwarding
+	option src 'mngt'
+	option dest 'wan'
+
+config rule
+	option name 'Allow-DHCP-Renew'
+	option src 'wan'
+	option proto 'udp'
+	option dest_port '68'
+	option target 'ACCEPT'
+	option family 'ipv4'
+
+config rule
+	option name 'Allow-Ping'
+	option src 'wan'
+	option proto 'icmp'
+	option icmp_type 'echo-request'
+	option family 'ipv4'
+	option target 'ACCEPT'
+
+config rule
+	option name 'Allow-IGMP'
+	option src 'wan'
+	option proto 'igmp'
+	option family 'ipv4'
+	option target 'ACCEPT'
+
+config rule
+	option name 'Allow-DHCPv6'
+	option src 'wan'
+	option proto 'udp'
+	option dest_port '546'
+	option family 'ipv6'
+	option target 'ACCEPT'
+
+config rule
+	option name 'Allow-MLD'
+	option src 'wan'
+	option proto 'icmp'
+	option src_ip 'fe80::/10'
+	list icmp_type '130/0'
+	list icmp_type '131/0'
+	list icmp_type '132/0'
+	list icmp_type '143/0'
+	option family 'ipv6'
+	option target 'ACCEPT'
+
+config rule
+	option name 'Allow-ICMPv6-Input'
+	option src 'wan'
+	option proto 'icmp'
+	list icmp_type 'echo-request'
+	list icmp_type 'echo-reply'
+	list icmp_type 'destination-unreachable'
+	list icmp_type 'packet-too-big'
+	list icmp_type 'time-exceeded'
+	list icmp_type 'bad-header'
+	list icmp_type 'unknown-header-type'
+	list icmp_type 'router-solicitation'
+	list icmp_type 'neighbour-solicitation'
+	list icmp_type 'router-advertisement'
+	list icmp_type 'neighbour-advertisement'
+	option limit '1000/sec'
+	option family 'ipv6'
+	option target 'ACCEPT'
+
+config rule
+	option name 'Allow-ICMPv6-Forward'
+	option src 'wan'
+	option dest '*'
+	option proto 'icmp'
+	list icmp_type 'echo-request'
+	list icmp_type 'echo-reply'
+	list icmp_type 'destination-unreachable'
+	list icmp_type 'packet-too-big'
+	list icmp_type 'time-exceeded'
+	list icmp_type 'bad-header'
+	list icmp_type 'unknown-header-type'
+	option limit '1000/sec'
+	option family 'ipv6'
+	option target 'ACCEPT'
+
+config forwarding
+	option src 'mngt'
+	option dest 'iot'
+
+config forwarding
+	option src 'services'
+	option dest 'iot'
+
+config forwarding
+	option src 'services'
+	option dest 'wan'
+
+config forwarding
+	option src 'mngt'
+	option dest 'services'
+
+config zone
+	option name 'dmz_private'
+	option input 'REJECT'
+	option output 'ACCEPT'
+	option forward 'ACCEPT'
+	list network 'dmz_mngt'
+
+config forwarding
+	option src 'dmz_private'
+	option dest 'wan'
+
+config zone
+	option name 'dmz_public'
+	option input 'REJECT'
+	option output 'ACCEPT'
+	option forward 'ACCEPT'
+	list network 'dmz_prod'
+
+config forwarding
+	option src 'dmz_public'
+	option dest 'wan'
+
+config forwarding
+	option src 'dmz_private'
+	option dest 'dmz_public'
+
+config rule
+	option name 'Allow-DHCP-DMZ-Private'
+	option src 'dmz_private'
+	option src_port '68'
+	option dest_port '67'
+	option target 'ACCEPT'
+	list proto 'udp'
+
+config rule
+	option name 'Allow-DHCP-DMZ-Public'
+	option src 'dmz_public'
+	option src_port '68'
+	option dest_port '67'
+	option target 'ACCEPT'
+	list proto 'udp'
+
+config rule
+	option name 'Allow-DNS-DMZ-Private'
+	option src 'dmz_private'
+	option src_port '53'
+	option dest_port '53'
+	option target 'ACCEPT'
+	list proto 'tcp'
+	list proto 'udp'
+
+config rule
+	option name 'Allow-DNS-DMZ-Public'
+	option src 'dmz_public'
+	option src_port '53'
+	option dest_port '53'
+	option target 'ACCEPT'
+	list proto 'tcp'
+	list proto 'udp'
+
+config forwarding
+	option src 'mngt'
+	option dest 'dmz_private'
+
+config forwarding
+	option src 'mngt'
+	option dest 'dmz_public'
+
+config forwarding
+	option src 'iot'
+	option dest 'wan'
+
+config rule
+	option name 'T-Mobile Wifi Calling - IPsec - IKE : Authentication [WFC 2.0]'
+	option src '*'
+	option src_port '500'
+	option dest '*'
+	option dest_port '500'
+	option target 'ACCEPT'
+	list dest_ip '208.54.0.0/16'
+	list proto 'udp'
+
+config rule
+	option name 'T-Mobile Wifi Calling - IPsec - NAT traversal : Encrypted voice traffic [WFC  2.0]'
+	option src '*'
+	option dest '*'
+	option dest_port '4500'
+	option target 'ACCEPT'
+	list dest_ip '208.54.0.0/16'
+	list proto 'udp'
+	option src_port '4500'
+
+config rule
+	option name 'T-Mobile Wifi Calling -  	SIP/TLS : Encrypted SIP [WFC 1.0]'
+	option src '*'
+	option dest '*'
+	option dest_port '5061'
+	option target 'ACCEPT'
+	list dest_ip '208.54.0.0/16'
+	option src_port '5061'
+	list proto 'tcp'
+	list proto 'udp'
+
+config rule
+	option name 'T-Mobile Wifi Calling - HTTPS : Used for handset authentication [WFC 1.0]'
+	option src '*'
+	option dest '*'
+	option dest_port '443'
+	option target 'ACCEPT'
+	option src_port '443'
+	list proto 'tcp'
+	list dest_ip '66.94.0.0/19'
+
+config rule
+	option name 'T-Mobile Wifi Calling - IMAP/SSL : Visual Voicemail [WFC 1.0]'
+	option src '*'
+	option dest '*'
+	option dest_port '993'
+	option target 'ACCEPT'
+	option src_port '993'
+	list proto 'tcp'
+	list dest_ip '66.94.0.0/19'
+
+# Wireguard config is removed from this section due to its sensitivity.
+# Refer to local backup for more information.

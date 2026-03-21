@@ -1,1 +1,15 @@
-0 0 * * * /etc/init.d/adblock-fast dl
+0 4 * * * /etc/init.d/adblock-fast dl # adblock-fast-auto
+
+
+
+
+
+
+
+
+
+
+
+
+
+

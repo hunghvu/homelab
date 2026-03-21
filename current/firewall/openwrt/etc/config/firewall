@@ -4,6 +4,8 @@ config defaults
 	option output 'ACCEPT'
 	option forward 'REJECT'
 	option synflood_protect '1'
+	option flow_offloading '1'
+	option flow_offloading_hw '1'
 
 config zone
 	option name 'wan'
@@ -12,8 +14,7 @@ config zone
 	option forward 'REJECT'
 	option masq '1'
 	option mtu_fix '1'
-	list network 'wan'
-	list network 'wan6'
+	list network 'wwan'
 
 config zone
 	option name 'iot'
@@ -28,15 +29,7 @@ config zone
 	option output 'ACCEPT'
 	option forward 'ACCEPT'
 	list network 'infrastructure'
-	list network 'lab_mngt'
 	list network 'private'
-
-config zone
-	option name 'services'
-	option input 'ACCEPT'
-	option output 'ACCEPT'
-	option forward 'ACCEPT'
-	list network 'lab_prod'
 
 config forwarding
 	option src 'mngt'
@@ -125,86 +118,6 @@ config forwarding
 	option dest 'iot'
 
 config forwarding
-	option src 'services'
-	option dest 'iot'
-
-config forwarding
-	option src 'services'
-	option dest 'wan'
-
-config forwarding
-	option src 'mngt'
-	option dest 'services'
-
-config zone
-	option name 'dmz_private'
-	option input 'REJECT'
-	option output 'ACCEPT'
-	option forward 'ACCEPT'
-	list network 'dmz_mngt'
-
-config forwarding
-	option src 'dmz_private'
-	option dest 'wan'
-
-config zone
-	option name 'dmz_public'
-	option input 'REJECT'
-	option output 'ACCEPT'
-	option forward 'ACCEPT'
-	list network 'dmz_prod'
-
-config forwarding
-	option src 'dmz_public'
-	option dest 'wan'
-
-config forwarding
-	option src 'dmz_private'
-	option dest 'dmz_public'
-
-config rule
-	option name 'Allow-DHCP-DMZ-Private'
-	option src 'dmz_private'
-	option src_port '68'
-	option dest_port '67'
-	option target 'ACCEPT'
-	list proto 'udp'
-
-config rule
-	option name 'Allow-DHCP-DMZ-Public'
-	option src 'dmz_public'
-	option src_port '68'
-	option dest_port '67'
-	option target 'ACCEPT'
-	list proto 'udp'
-
-config rule
-	option name 'Allow-DNS-DMZ-Private'
-	option src 'dmz_private'
-	option src_port '53'
-	option dest_port '53'
-	option target 'ACCEPT'
-	list proto 'tcp'
-	list proto 'udp'
-
-config rule
-	option name 'Allow-DNS-DMZ-Public'
-	option src 'dmz_public'
-	option src_port '53'
-	option dest_port '53'
-	option target 'ACCEPT'
-	list proto 'tcp'
-	list proto 'udp'
-
-config forwarding
-	option src 'mngt'
-	option dest 'dmz_private'
-
-config forwarding
-	option src 'mngt'
-	option dest 'dmz_public'
-
-config forwarding
 	option src 'iot'
 	option dest 'wan'
 
@@ -259,5 +172,3 @@ config rule
 	list proto 'tcp'
 	list dest_ip '66.94.0.0/19'
 
-# Wireguard config is removed from this section due to its sensitivity.
-# Refer to local backup for more information.

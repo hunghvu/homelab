@@ -2,144 +2,69 @@
 config interface 'loopback'
 	option device 'lo'
 	option proto 'static'
-	option ipaddr '127.0.0.1'
-	option netmask '255.0.0.0'
+	list ipaddr '127.0.0.1/8'
 
 config globals 'globals'
+	option dhcp_default_duid '0004b7c0dcf9b5cc468d874a0a31249e43b5'
+	option ula_prefix 'fd76:b31b:b694::/48'
 	option packet_steering '1'
+	option steering_flows '32768'
 
 config device
 	option name 'br-lan'
 	option type 'bridge'
-	option bridge_empty '1'
+	list ports 'eth0'
 	list ports 'eth1'
-	list ports 'eth2'
-	list ports 'eth3'
-	list ports 'eth4'
-	list ports 'eth6'
-	list ports 'eth7'
 
-config interface 'wan'
-	option proto 'dhcp'
-	option device 'br-wan.201'
-	option hostname '*'
+config interface 'wwan'
+	option proto 'modemmanager'
+	option device '/sys/devices/platform/soc/11200000.usb/usb1/1-1/1-1.2'
+	option apn 'VZWINTERNET'
+	list allowedauth 'none'
+	list allowedauth 'pap'
+	option iptype 'ipv4'
+	option loglevel 'ERR'
+	option multipath 'off'
+	list dns '9.9.9.9'
+	option force_link '1'
 	option peerdns '0'
-	list dns '1.1.1.1'
-	list dns '1.0.0.1'
 
 config bridge-vlan
 	option device 'br-lan'
 	option vlan '10'
-	list ports 'eth4:u*'
-	list ports 'eth6:u*'
-
-config bridge-vlan
-	option device 'br-lan'
-	option vlan '100'
-	list ports 'eth4:t'
-	list ports 'eth6:t'
-
-config interface 'iot'
-	option proto 'static'
-	option device 'br-lan.100'
-	option ipaddr '10.10.100.1'
-	option netmask '255.255.255.0'
-	option ip6assign '64'
-
-config interface 'wan6'
-	option proto '6rd'
-	option peeraddr '205.171.2.64'
-	option ip6prefix '2602::'
-	option ip6prefixlen '24'
-
-config bridge-vlan
-	option device 'br-lan'
-	option vlan '50'
+	list ports 'eth0:u*'
 	list ports 'eth1:u*'
-	list ports 'eth2:u*'
-	list ports 'eth3:u*'
-	list ports 'eth4:t'
-	list ports 'eth6:t'
-	list ports 'eth7:u*'
-
-config interface 'private'
-	option proto 'static'
-	option device 'br-lan.50'
-	option ipaddr '10.10.50.1'
-	option netmask '255.255.255.0'
-	option ip6assign '64'
-
-config bridge-vlan
-	option device 'br-lan'
-	option vlan '40'
-	list ports 'eth6:t'
-
-config interface 'lab_mngt'
-	option proto 'static'
-	option device 'br-lan.40'
-	option ipaddr '10.10.40.1'
-	option netmask '255.255.255.0'
-	option ip6assign '64'
-
-config bridge-vlan
-	option device 'br-lan'
-	option vlan '42'
-	list ports 'eth6:t'
-
-config interface 'lab_prod'
-	option proto 'static'
-	option device 'br-lan.42'
-	option ipaddr '10.10.42.1'
-	option netmask '255.255.255.0'
-	option ip6assign '64'
 
 config interface 'infrastructure'
 	option proto 'static'
 	option device 'br-lan.10'
 	option ipaddr '10.10.10.1'
 	option netmask '255.255.255.0'
-	option ip6assign '64'
-
-config device
-	option type 'bridge'
-	option name 'br-wan'
-	option bridge_empty '1'
-	list ports 'eth5'
-
-config device
-	option type 'bridge'
-	option name 'br-dmz'
-	option bridge_empty '1'
-	list ports 'eth0'
+	option multipath 'off'
 
 config bridge-vlan
-	option device 'br-dmz'
-	option vlan '200'
-	list ports 'eth0:u*'
-
-config bridge-vlan
-	option device 'br-dmz'
-	option vlan '210'
+	option device 'br-lan'
+	option vlan '50'
 	list ports 'eth0:t'
-
-config interface 'dmz_mngt'
-	option proto 'static'
-	option device 'br-dmz.200'
-	option ipaddr '172.16.200.1'
-	option ip6assign '64'
-	option netmask '255.255.255.0'
-
-config interface 'dmz_prod'
-	option proto 'static'
-	option device 'br-dmz.210'
-	option ipaddr '172.16.210.1'
-	option netmask '255.255.255.0'
-	option ip6assign '64'
+	list ports 'eth1:t'
 
 config bridge-vlan
-	option device 'br-wan'
-	option vlan '201'
-	list ports 'eth5:t*'
+	option device 'br-lan'
+	option vlan '100'
+	list ports 'eth0:t'
+	list ports 'eth1:t'
 
-# Wireguard config is removed from this section due to its sensitivity.
-# Refer to local backup for more information.
+config interface 'private'
+	option proto 'static'
+	option device 'br-lan.50'
+	option ipaddr '10.10.50.1'
+	option netmask '255.255.255.0'
+	option multipath 'off'
+
+config interface 'iot'
+	option proto 'static'
+	option device 'br-lan.100'
+	option ipaddr '10.10.100.1'
+	option netmask '255.255.255.0'
+	option multipath 'off'
+
