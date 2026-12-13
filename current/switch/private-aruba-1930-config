@@ -1,6 +1,6 @@
 config-file-header
 aruba-1930
-vInstantOn_1930_3.3.2.0 (5) / RLINUX_932_339
+vInstantOn_1930_3.4.3.0 (1) / RLINUX_932_365
 SKU Description "HPE Networking Instant On Switch 24p Gigabit 4p SFP+ 1930 JL682A"
 @
 !
@@ -8,8 +8,11 @@ unit-type-control-start
 unit-type unit 1 network gi uplink te 
 unit-type-control-end 
 !
+storm-control broadcast 
+storm-control multicast 
+storm-control unicast 
 vlan database
-vlan 10,40,42,50,100 
+vlan 10,50,100 
 exit
 voice vlan oui-table add 0001e3 Siemens_AG_phone
 voice vlan oui-table add 00036b Cisco_phone
@@ -18,11 +21,14 @@ voice vlan oui-table add 000fe2 3Com
 voice vlan oui-table add 0060b9 H3C
 voice vlan oui-table add 64167f Polycom
 voice vlan oui-table add 805e0c Yealink
+loopback-detection enable 
+errdisable recovery cause loopback-detection 
+errdisable recovery cause storm-control 
 priority-queue out num-of-queues 0 
 hostname aruba-1930
 username REDACTED password encrypted REDACTED privilege 15 
 snmp-server engineid local default 
-clock timezone J 0 minutes 0
+clock timezone J -8
 clock summer-time J recurring usa 
 clock source sntp
 sntp unicast client enable
@@ -30,15 +36,11 @@ sntp unicast client poll
 sntp server 162.159.200.123 poll 
 sntp port 123
 management vlan 10 
+security-suite deny syn-fin 
+security-suite syn protection mode report 
 !
 interface vlan 10
  name infrastructure 
-!
-interface vlan 40
- name lab_mngt 
-!
-interface vlan 42
- name lab_prod 
 !
 interface vlan 50
  name private 
@@ -46,34 +48,218 @@ interface vlan 50
 interface vlan 100
  name iot 
 !
+interface 1
+ loopback-detection enable 
+ lldp optional-tlv port-desc sys-name sys-desc sys-cap 802.3-mac-phy 802.3-lag 802.3-max-frame-size
+ lldp med notifications topology-change enable 
+ lldp med enable network-policy
+!
+interface 2
+ loopback-detection enable 
+ lldp optional-tlv port-desc sys-name sys-desc sys-cap 802.3-mac-phy 802.3-lag 802.3-max-frame-size
+ lldp med notifications topology-change enable 
+ lldp med enable network-policy
+!
+interface 3
+ loopback-detection enable 
+ lldp optional-tlv port-desc sys-name sys-desc sys-cap 802.3-mac-phy 802.3-lag 802.3-max-frame-size
+ lldp med notifications topology-change enable 
+ lldp med enable network-policy
+!
+interface 4
+ loopback-detection enable 
+ lldp optional-tlv port-desc sys-name sys-desc sys-cap 802.3-mac-phy 802.3-lag 802.3-max-frame-size
+ lldp med notifications topology-change enable 
+ lldp med enable network-policy
+!
+interface 5
+ loopback-detection enable 
+ lldp optional-tlv port-desc sys-name sys-desc sys-cap 802.3-mac-phy 802.3-lag 802.3-max-frame-size
+ lldp med notifications topology-change enable 
+ lldp med enable network-policy
+!
+interface 6
+ loopback-detection enable 
+ lldp optional-tlv port-desc sys-name sys-desc sys-cap 802.3-mac-phy 802.3-lag 802.3-max-frame-size
+ lldp med notifications topology-change enable 
+ lldp med enable network-policy
+!
+interface 7
+ loopback-detection enable 
+ lldp optional-tlv port-desc sys-name sys-desc sys-cap 802.3-mac-phy 802.3-lag 802.3-max-frame-size
+ lldp med notifications topology-change enable 
+ lldp med enable network-policy
+!
+interface 8
+ loopback-detection enable 
+ lldp optional-tlv port-desc sys-name sys-desc sys-cap 802.3-mac-phy 802.3-lag 802.3-max-frame-size
+ lldp med notifications topology-change enable 
+ lldp med enable network-policy
+!
+interface 9
+ loopback-detection enable 
+ lldp optional-tlv port-desc sys-name sys-desc sys-cap 802.3-mac-phy 802.3-lag 802.3-max-frame-size
+ lldp med notifications topology-change enable 
+ lldp med enable network-policy
+!
+interface 10
+ loopback-detection enable 
+ lldp optional-tlv port-desc sys-name sys-desc sys-cap 802.3-mac-phy 802.3-lag 802.3-max-frame-size
+ lldp med notifications topology-change enable 
+ lldp med enable network-policy
+!
+interface 11
+ loopback-detection enable 
+ lldp optional-tlv port-desc sys-name sys-desc sys-cap 802.3-mac-phy 802.3-lag 802.3-max-frame-size
+ lldp med notifications topology-change enable 
+ lldp med enable network-policy
+!
+interface 12
+ loopback-detection enable 
+ lldp optional-tlv port-desc sys-name sys-desc sys-cap 802.3-mac-phy 802.3-lag 802.3-max-frame-size
+ lldp med notifications topology-change enable 
+ lldp med enable network-policy
+!
+interface 13
+ loopback-detection enable 
+ lldp optional-tlv port-desc sys-name sys-desc sys-cap 802.3-mac-phy 802.3-lag 802.3-max-frame-size
+ lldp med notifications topology-change enable 
+ lldp med enable network-policy
+!
+interface 14
+ loopback-detection enable 
+ lldp optional-tlv port-desc sys-name sys-desc sys-cap 802.3-mac-phy 802.3-lag 802.3-max-frame-size
+ lldp med notifications topology-change enable 
+ lldp med enable network-policy
+!
+interface 15
+ loopback-detection enable 
+ lldp optional-tlv port-desc sys-name sys-desc sys-cap 802.3-mac-phy 802.3-lag 802.3-max-frame-size
+ lldp med notifications topology-change enable 
+ lldp med enable network-policy
+!
+interface 16
+ loopback-detection enable 
+ lldp optional-tlv port-desc sys-name sys-desc sys-cap 802.3-mac-phy 802.3-lag 802.3-max-frame-size
+ lldp med notifications topology-change enable 
+ lldp med enable network-policy
+!
+interface 17
+ loopback-detection enable 
+ lldp optional-tlv port-desc sys-name sys-desc sys-cap 802.3-mac-phy 802.3-lag 802.3-max-frame-size
+ lldp med notifications topology-change enable 
+ lldp med enable network-policy
+!
+interface 18
+ loopback-detection enable 
+ lldp optional-tlv port-desc sys-name sys-desc sys-cap 802.3-mac-phy 802.3-lag 802.3-max-frame-size
+ lldp med notifications topology-change enable 
+ lldp med enable network-policy
+!
+interface 19
+ loopback-detection enable 
+ lldp optional-tlv port-desc sys-name sys-desc sys-cap 802.3-mac-phy 802.3-lag 802.3-max-frame-size
+ lldp med notifications topology-change enable 
+ lldp med enable network-policy
+!
+interface 20
+ loopback-detection enable 
+ lldp optional-tlv port-desc sys-name sys-desc sys-cap 802.3-mac-phy 802.3-lag 802.3-max-frame-size
+ lldp med notifications topology-change enable 
+ lldp med enable network-policy
+!
+interface 21
+ loopback-detection enable 
+ lldp optional-tlv port-desc sys-name sys-desc sys-cap 802.3-mac-phy 802.3-lag 802.3-max-frame-size
+ lldp med notifications topology-change enable 
+ lldp med enable network-policy
+!
 interface 22
+ loopback-detection enable 
  switchport general allowed vlan add 50 untagged 
  switchport general pvid 50 
+ lldp optional-tlv port-desc sys-name sys-desc sys-cap 802.3-mac-phy 802.3-lag 802.3-max-frame-size
+ lldp med notifications topology-change enable 
+ lldp med enable network-policy
 !
 interface 23
+ loopback-detection enable 
  switchport general allowed vlan add 50 untagged 
  switchport general pvid 50 
+ lldp optional-tlv port-desc sys-name sys-desc sys-cap 802.3-mac-phy 802.3-lag 802.3-max-frame-size
+ lldp med notifications topology-change enable 
+ lldp med enable network-policy
 !
 interface 24
+ loopback-detection enable 
  switchport general allowed vlan add 50 untagged 
  switchport general pvid 50 
+ lldp optional-tlv port-desc sys-name sys-desc sys-cap 802.3-mac-phy 802.3-lag 802.3-max-frame-size
+ lldp med notifications topology-change enable 
+ lldp med enable network-policy
 !
 interface 25
+ loopback-detection enable 
  switchport general allowed vlan add 50 untagged 
  switchport general pvid 50 
+ lldp optional-tlv port-desc sys-name sys-desc sys-cap 802.3-mac-phy 802.3-lag 802.3-max-frame-size
+ lldp med notifications topology-change enable 
+ lldp med enable network-policy
 !
 interface 26
+ loopback-detection enable 
  switchport general allowed vlan add 50 untagged 
  switchport general pvid 50 
+ lldp optional-tlv port-desc sys-name sys-desc sys-cap 802.3-mac-phy 802.3-lag 802.3-max-frame-size
+ lldp med notifications topology-change enable 
+ lldp med enable network-policy
 !
 interface 27
- switchport general allowed vlan add 42,50,100 tagged 
+ loopback-detection enable 
+ ip dhcp snooping trust 
+ switchport general allowed vlan add 50,100 tagged 
  switchport general allowed vlan add 10 untagged 
  switchport general pvid 10 
+ lldp optional-tlv port-desc sys-name sys-desc sys-cap 802.3-mac-phy 802.3-lag 802.3-max-frame-size
+ lldp med notifications topology-change enable 
+ lldp med enable network-policy
 !
 interface 28
- switchport general allowed vlan add 42,50,100 tagged 
+ loopback-detection enable 
+ switchport general allowed vlan add 50,100 tagged 
  switchport general allowed vlan add 10 untagged 
  switchport general pvid 10 
+ lldp optional-tlv port-desc sys-name sys-desc sys-cap 802.3-mac-phy 802.3-lag 802.3-max-frame-size
+ lldp med notifications topology-change enable 
+ lldp med enable network-policy
+!
+interface TRK1
+ loopback-detection enable 
+!
+interface TRK2
+ loopback-detection enable 
+!
+interface TRK3
+ loopback-detection enable 
+!
+interface TRK4
+ loopback-detection enable 
+!
+interface TRK5
+ loopback-detection enable 
+!
+interface TRK6
+ loopback-detection enable 
+!
+interface TRK7
+ loopback-detection enable 
+!
+interface TRK8
+ loopback-detection enable 
 !
 exit
+ip dhcp snooping 
+ip dhcp snooping database 
+ip dhcp snooping vlan 10 
+ip dhcp snooping vlan 50 
+ip dhcp snooping vlan 100 
