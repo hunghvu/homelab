@@ -4,8 +4,6 @@ config defaults
 	option output 'ACCEPT'
 	option forward 'REJECT'
 	option synflood_protect '1'
-	option flow_offloading '1'
-	option flow_offloading_hw '1'
 
 config zone
 	option name 'wan'
@@ -19,7 +17,7 @@ config zone
 config zone
 	option name 'iot'
 	option output 'ACCEPT'
-	option input 'ACCEPT'
+	option input 'REJECT'
 	option forward 'ACCEPT'
 	list network 'iot'
 
@@ -42,6 +40,7 @@ config rule
 	option dest_port '68'
 	option target 'ACCEPT'
 	option family 'ipv4'
+	option enabled '1'
 
 config rule
 	option name 'Allow-Ping'
@@ -50,6 +49,7 @@ config rule
 	option icmp_type 'echo-request'
 	option family 'ipv4'
 	option target 'ACCEPT'
+	option enabled '1'
 
 config rule
 	option name 'Allow-IGMP'
@@ -57,6 +57,7 @@ config rule
 	option proto 'igmp'
 	option family 'ipv4'
 	option target 'ACCEPT'
+	option enabled '1'
 
 config rule
 	option name 'Allow-DHCPv6'
@@ -65,6 +66,7 @@ config rule
 	option dest_port '546'
 	option family 'ipv6'
 	option target 'ACCEPT'
+	option enabled '1'
 
 config rule
 	option name 'Allow-MLD'
@@ -77,6 +79,7 @@ config rule
 	list icmp_type '143/0'
 	option family 'ipv6'
 	option target 'ACCEPT'
+	option enabled '1'
 
 config rule
 	option name 'Allow-ICMPv6-Input'
@@ -96,6 +99,7 @@ config rule
 	option limit '1000/sec'
 	option family 'ipv6'
 	option target 'ACCEPT'
+	option enabled '1'
 
 config rule
 	option name 'Allow-ICMPv6-Forward'
@@ -112,6 +116,7 @@ config rule
 	option limit '1000/sec'
 	option family 'ipv6'
 	option target 'ACCEPT'
+	option enabled '1'
 
 config forwarding
 	option src 'mngt'
@@ -121,54 +126,24 @@ config forwarding
 	option src 'iot'
 	option dest 'wan'
 
+config include
+	option enabled '1'
+	option type 'script'
+	option path '/etc/firewall.user'
+	option fw4_compatible '1'
+
 config rule
-	option name 'T-Mobile Wifi Calling - IPsec - IKE : Authentication [WFC 2.0]'
-	option src '*'
-	option src_port '500'
-	option dest '*'
-	option dest_port '500'
+	option src 'iot'
+	option name 'Allow-IoT-DNS'
+	option dest_port '53'
 	option target 'ACCEPT'
-	list dest_ip '208.54.0.0/16'
+	option enabled '1'
+
+config rule
+	option src 'iot'
+	option name 'Allow-IoT-DHCP'
 	list proto 'udp'
-
-config rule
-	option name 'T-Mobile Wifi Calling - IPsec - NAT traversal : Encrypted voice traffic [WFC  2.0]'
-	option src '*'
-	option dest '*'
-	option dest_port '4500'
+	option dest_port '67'
 	option target 'ACCEPT'
-	list dest_ip '208.54.0.0/16'
-	list proto 'udp'
-	option src_port '4500'
-
-config rule
-	option name 'T-Mobile Wifi Calling -  	SIP/TLS : Encrypted SIP [WFC 1.0]'
-	option src '*'
-	option dest '*'
-	option dest_port '5061'
-	option target 'ACCEPT'
-	list dest_ip '208.54.0.0/16'
-	option src_port '5061'
-	list proto 'tcp'
-	list proto 'udp'
-
-config rule
-	option name 'T-Mobile Wifi Calling - HTTPS : Used for handset authentication [WFC 1.0]'
-	option src '*'
-	option dest '*'
-	option dest_port '443'
-	option target 'ACCEPT'
-	option src_port '443'
-	list proto 'tcp'
-	list dest_ip '66.94.0.0/19'
-
-config rule
-	option name 'T-Mobile Wifi Calling - IMAP/SSL : Visual Voicemail [WFC 1.0]'
-	option src '*'
-	option dest '*'
-	option dest_port '993'
-	option target 'ACCEPT'
-	option src_port '993'
-	list proto 'tcp'
-	list dest_ip '66.94.0.0/19'
+	option enabled '1'
 

@@ -54,6 +54,8 @@ config dhcp 'private'
 	option limit '150'
 	option leasetime '12h'
 	option dhcpv4 'server'
+	option ra 'server'
+	option dhcpv6 'server'
 
 config dhcp 'iot'
 	option interface 'iot'
@@ -128,11 +130,6 @@ config host
 	list mac '40:a6:b7:0c:39:5c'
 
 config host
-	option name 'docker-host1'
-	option ip '10.10.42.106'
-	list mac 'be:6b:89:f2:e7:ab'
-
-config host
 	option name 'hp-officejet-pro-8715'
 	option ip '10.10.50.134'
 	list mac '10:62:e5:b6:5d:66'
@@ -156,4 +153,9 @@ config host
 	option name 'proxmox-static-ip-vlan10'
 	list mac '3C:FD:FE:BE:15:B8'
 	option ip '10.10.10.250'
+
+config host
+	option name 'PC'
+	list mac '3C:FD:FE:E1:11:74'
+	option ip '10.10.50.169'
 

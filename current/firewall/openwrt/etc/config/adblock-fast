@@ -16,7 +16,7 @@ config adblock-fast 'config'
 	option force_dns '1'
 	list force_dns_port '53'
 	list force_dns_port '853'
-	option parallel_downloads '1'
+	option parallel_downloads '8'
 	option pause_timeout '20'
 	option procd_trigger_wan6 '0'
 	option procd_boot_delay '0'
@@ -26,38 +26,41 @@ config adblock-fast 'config'
 	option debug_init_script '0'
 	option dnsmasq_sanity_check '1'
 	option dnsmasq_validity_check '1'
+	option rpcd_token 'REDACTED'
+	option download_connect_timeout '10'
+	option config_compat '17'
+	option config_version '1.2.4-r4'
 	option debug '0'
-	# There are multiple other allowed_domain, but are left out of this section
-	# to avoid exposing services that are being used.
+	# allowed_domain entries are left out to avoid exposing services in use.
 	# Refer to local backup for more information.
 
 config file_url
 	option action 'block'
 	option url 'https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/pro.txt'
-	option size '4253282'
+	option size '5399305'
 	option name 'Hagezi Pro (adblock syntax)'
 
 config file_url
 	option action 'block'
-	option url 'https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/tif.txt'
-	option size '14682488'
-	option name 'Hagezi TIF (adblock syntax)'
+	option url 'https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/dnsmasq/tif.txt'
+	option size '21462686'
+	option name 'Hagezi TIF (dnsmasq syntax)'
 
 config file_url
 	option action 'block'
 	option url 'https://raw.githubusercontent.com/AdguardTeam/cname-trackers/master/data/combined_disguised_ads.txt'
 	option name 'AdguardTeam - CNAME Ads (adblock syntax)'
-	option size '243395'
+	option size '403336'
 
 config file_url
 	option action 'block'
 	option url 'https://raw.githubusercontent.com/AdguardTeam/cname-trackers/master/data/combined_disguised_microsites.txt'
 	option name 'AdguardTeam - CNAME Microsites (adblock syntax)'
-	option size '249126'
+	option size '648166'
 
 config file_url
 	option url 'https://raw.githubusercontent.com/AdguardTeam/cname-trackers/master/data/combined_disguised_trackers.txt'
-	option size '3199410'
+	option size '10382268'
 	option action 'block'
 	option name 'AdguardTeam - CNAME Trackers (adblock syntax)'
 
@@ -65,35 +68,29 @@ config file_url
 	option action 'block'
 	option name 'AdguardTeam - CNAME Mail Trackers (adblock syntax)'
 	option url 'https://raw.githubusercontent.com/AdguardTeam/cname-trackers/master/data/combined_disguised_mail_trackers.txt'
-	option size '2175290'
+	option size '12903198'
 
 config file_url
 	option action 'block'
 	option name 'OISD Big (adblock syntax)'
 	option url 'https://big.oisd.nl/'
-	option size '6675865'
+	option size '4796547'
 
 config file_url
 	option action 'block'
 	option name 'DandelionSprout - Anti-Malware (adblock syntax)'
 	option url 'https://raw.githubusercontent.com/DandelionSprout/adfilt/refs/heads/master/Dandelion%20Sprout'\''s%20Anti-Malware%20List.txt'
-	option size '441965'
-
-config file_url
-	option action 'block'
-	option name 'Hagezi - TIF (adblock syntax)'
-	option url 'https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/tif-ips.txt'
-	option size '697191'
+	option size '446930'
 
 config file_url
 	option action 'block'
 	option name 'Hagezi - DynDNS (adblock syntax)'
 	option url 'https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/dyndns.txt'
-	option size '24123'
+	option size '30295'
 
 config file_url
 	option action 'block'
 	option name 'Hagezi - Badware Hoster (adblock syntax)'
 	option url 'https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/hoster.txt'
-	option size '18822'
+	option size '21009'
 

@@ -4,6 +4,13 @@
 
 Side note: Now using GL.iNet GL-XE3000 (Puli AX) as firewall/router/access point combo as of February 2026. The writing below are reference for x86_64 configuration, in case I return to that setup in the future.
 
+### Puli AX notes (December 2026)
+
+- `https-dns-proxy`: `force_dns_src_interface` takes firewall **zone** names. The default `lan` matches nothing here, so it is set to `mngt` and `iot`.
+- Firewall: the `iot` zone rejects input, with exceptions for DNS (53) and DHCP (67). Internet access is controlled separately by the `iot` to `wan` forwarding.
+- IPv6: `wwan` uses `ipv4v6`, `private` has `ip6assign 64`, and RA/DHCPv6 run in server mode. Relay mode did not pass traffic on this cellular link. With a single /64, only one VLAN gets IPv6.
+- To test forced DNS, query a documentation address, for example `nslookup openwrt.org 192.0.2.1` (IPv6: `2001:db8::1`). An answer means the query was intercepted.
+
 ### Context
 
 The files within this repository are not backups. They are for change management and future reference purposes. Sensitive information such as username, ssid, password, key are redacted.
